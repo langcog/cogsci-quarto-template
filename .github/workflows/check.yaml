@@ -1,0 +1,96 @@
+# Renders the templates through both formats, compares them with the official
+# CogSci PDFs, and checks the R package.
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The commit of https://github.com/neilbramley/cogscisoc that holds the
+# official PDFs to compare against (cogsci.sty 2.2027.0).
+env:
+  OFFICIAL_TEMPLATE_REF: b088af9748d8f1825e0292c7df5cbb91409f8643
+
+jobs:
+  formats:
+    name: Render and compare with the official PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::knitr
+            any::rmarkdown
+            any::ggplot2
+
+      - name: Install poppler
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Render the starter paper
+        run: |
+          mkdir rendered
+          for format in pdf typst; do
+            quarto render template.qmd --to "cogsci-$format" --output "template-$format.pdf"
+            mv "template-$format.pdf" rendered/
+            quarto render template.qmd --to "cogsci-$format" -M anonymize:false --output "template-$format-final.pdf"
+            mv "template-$format-final.pdf" rendered/
+          done
+
+      - name: Fetch the official templates
+        run: |
+          git init -q official
+          git -C official fetch -q --depth 1 https://github.com/neilbramley/cogscisoc "$OFFICIAL_TEMPLATE_REF"
+          git -C official checkout -q FETCH_HEAD
+
+      - name: Compare with the official PDFs
+        run: dev/fidelity/check.sh "$PWD/official"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-pdfs
+          path: |
+            rendered/
+            dev/fidelity/out/
+
+  package:
+    name: R CMD check
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+
+      - name: The bundled extension is in sync
+        run: |
+          Rscript dev/sync.R
+          git diff --exit-code -- inst/quarto
+
+      - uses: r-lib/actions/check-r-package@v2
+        with:
+          upload-snapshots: false

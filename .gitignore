@@ -1,4 +1,22 @@
 .Rproj.user
 .Rhistory
 .RData
-*DS_Store
+.DS_Store
+.quarto/
+*.quarto_ipynb
+
+# Rendered output
+/*.pdf
+/*.tex
+/*.typ
+/*_files/
+/cogsci.sty
+dev/fidelity/out/
+dev/fidelity/*.pdf
+dev/fidelity/*.tex
+dev/fidelity/*.typ
+dev/fidelity/cogsci.sty
+
+# R CMD build / check
+*.tar.gz
+*.Rcheck/

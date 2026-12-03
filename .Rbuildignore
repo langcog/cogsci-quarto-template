@@ -1,2 +1,15 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^\.github$
+^\.quartoignore$
+^\.quarto$
+^LICENSE\.md$
+^dev$
+^_extensions$
+^template\.qmd$
+^references\.bib$
+^template_files$
+^[^/]*\.pdf$
+^[^/]*\.tex$
+^[^/]*\.typ$
+^cogsci\.sty$

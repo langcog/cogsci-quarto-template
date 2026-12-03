@@ -1,0 +1,127 @@
+%%%
+%%% Annual Cognitive Science Conference -- Proceedings Format, for Quarto
+%%%
+%%% This follows the official LaTeX template
+%%% (https://github.com/neilbramley/cogscisoc, latex/cogsci_full_paper_template.tex)
+%%% and adds only what Pandoc and Quarto need. All formatting comes from cogsci.sty.
+
+\documentclass[10pt,$if(cogsci-a4)$a4paper$else$letterpaper$endif$$for(classoption)$,$classoption$$endfor$]{article}
+
+% Loaded before cogsci.sty (which loads newtxmath) so that a later
+% \usepackage{amssymb} from another package is harmless.
+\usepackage{amsmath,amssymb}
+
+\usepackage[$if(two-page-summary)$twopagesummary$else$anonymize=$if(anonymize)$true$else$false$endif$$endif$]{cogsci}
+
+%%% Bibliography %%%
+\usepackage[
+  style=apa,
+  natbib=true,
+  annotation=false,
+$for(biblatexoptions)$
+  $biblatexoptions$,
+$endfor$
+]{biblatex}
+$for(bibliography)$
+\addbibresource{$bibliography$}
+$endfor$
+\setlength{\bibhang}{.125in}
+
+\usepackage{float}
+$if(hyphenate)$
+$else$
+\usepackage[none]{hyphenat}
+$endif$
+
+%%% Pandoc and Quarto support %%%
+% Quarto loads the caption package, which spaces captions a few points
+% differently from the article class. \cogscicaption is the article class's
+% own \caption, saved here before that happens; figures and tables use it so
+% that they are set exactly as in the official template.
+\makeatletter
+\let\cogsci@makecaption\@makecaption
+\newcommand{\cogscicaption}[1]{%
+  \refstepcounter\@captype
+  \par
+  \begingroup
+    \@parboxrestore
+    \if@minipage\@setminipage\fi
+    \normalsize
+    \cogsci@makecaption{\csname fnum@\@captype\endcsname}{\ignorespaces #1}\par
+  \endgroup}
+\makeatother
+\usepackage{xcolor}
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+$tables.tex()$
+$graphics.tex()$
+$citations.tex()$
+$tightlist.tex()$
+
+\setlength{\emergencystretch}{3em} % prevent lines running into the margin
+\setcounter{secnumdepth}{-\maxdimen} % no section numbering
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+\usepackage{hyperref}
+\hypersetup{
+$if(title-meta)$
+  pdftitle={$title-meta$},
+$endif$
+$if(anonymize)$
+$else$
+$if(author-meta)$
+  pdfauthor={$author-meta$},
+$endif$
+$endif$
+  pdfcreator={LaTeX via pandoc}}
+
+$if(title)$
+\title{$title$}
+$endif$
+
+$if(anonymize)$
+$else$
+$for(by-author)$
+\author$if(it.affiliations)$[$for(it.affiliations)$$it.number$$sep$,$endfor$]$endif${\mbox{$it.name.literal$$if(it.cogsci-email)$ ($it.cogsci-email$)$endif$}}
+$endfor$
+$for(affiliations)$
+\affil[$it.number$]{$if(it.department)$$it.department$, $endif$$it.name$}
+$endfor$
+$endif$
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+$if(abstract)$
+$abstract$
+
+$endif$
+$if(keywords)$
+\textbf{Keywords:}
+$for(keywords)$$keywords$$sep$; $endfor$
+$endif$
+\end{abstract}
+
+$for(include-before)$
+$include-before$
+
+$endfor$
+$body$
+
+$if(nocite-ids)$
+\nocite{$for(nocite-ids)$$it$$sep$, $endfor$}
+$endif$
+$if(bibliography)$
+\printbibliography
+$endif$
+
+$for(include-after)$
+$include-after$
+
+$endfor$
+\end{document}

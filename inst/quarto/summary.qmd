@@ -1,0 +1,77 @@
+---
+title: "How to Make a CogSci Two-Page Summary with Quarto"
+author:
+  - name: Author N. One
+    email: a1@uni.edu
+    corresponding: true
+    affiliations:
+      - ref: hyp
+  - name: Author Number Two
+    affiliations:
+      - ref: ex
+affiliations:
+  - id: hyp
+    department: Department of Hypothetical Sciences
+    name: University of Illustrations
+  - id: ex
+    department: Department of Example Studies
+    name: University of Demonstrations
+keywords:
+  - add your choice of indexing terms or keywords
+  - they are joined with semicolons
+  - one per line
+bibliography: references.bib
+
+# The two-page summary format, for symposia, workshops and tutorials. It is
+# never anonymized and has no abstract.
+two-page-summary: true
+
+# cogsci-pdf uses LaTeX; change this to cogsci-typst to use Typst instead.
+format: cogsci-pdf
+---
+
+# Introduction
+
+This template produces a two-page summary in the format of the Proceedings of
+the Annual Meeting of the Cognitive Science Society. The short summary format
+is used for symposia and for workshop and tutorial descriptions. The entire
+contribution, including figures, references, and anything else, can be no
+longer than two pages.
+
+Unlike six-page papers, summaries are never anonymized and do not begin with
+an abstract: the keywords come straight after the author list. Only the
+corresponding author's email address is shown.
+
+The layout comes from the official style files, so there is nothing to
+adjust. Changing margins, spacing or font size is grounds for desk rejection.
+
+# Headings
+
+First level headings are bold and centered. Use initial caps for all headings
+and for the title.
+
+## Second Level Headings
+
+Second level headings are bold and flush left.
+
+### Third Level Headings
+
+Third level headings are bold, flush left, and run into the paragraph that
+follows them.
+
+# Citations, Figures and Tables
+
+Citations follow APA style. If the authors' names are part of the sentence,
+cite with `@key`, as in @DaphneEcho2022. Otherwise put the citation in square
+brackets [@August2007; @MitanniNovember1972]. The reference list is built from
+`references.bib` and added at the end.
+
+Figures and tables work as they do in six-page papers: label a code chunk
+`fig-...` or `tbl-...`, give it a caption with `fig-cap` or `tbl-cap`, and
+refer to it by its label. Add `column: page` to set one across both columns.
+
+# Declaration of Generative AI Use
+
+Authors may use AI tools when developing their projects and preparing their
+manuscripts, but such use must be described transparently and in detail,
+including the tool name, version number (if applicable), and purpose.

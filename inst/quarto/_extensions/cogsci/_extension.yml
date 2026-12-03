@@ -1,0 +1,41 @@
+title: CogSci Proceedings
+author: Stanford Language and Cognition Lab
+version: 1.0.0
+quarto-required: ">=1.9.0"
+contributes:
+  formats:
+    common:
+      # true: anonymized initial submission; false: camera-ready version
+      anonymize: true
+      # true: 2-page summary for symposia, workshops and tutorials
+      two-page-summary: false
+      # false: turn off hyphenation (useful for spell-checking the PDF)
+      hyphenate: true
+      filters:
+        - cogsci.lua
+        - path: cogsci-floats.lua
+          at: pre-render
+      execute:
+        echo: false
+        warning: false
+        message: false
+      # No coloured code: artwork has to be very dark for reproduction
+      highlight-style: none
+      # A single column is 3.375in wide
+      fig-width: 3.3
+      fig-height: 2.5
+    pdf:
+      template: cogsci-template.tex
+      pdf-engine: pdflatex
+      cite-method: biblatex
+      fig-pos: H
+      tbl-pos: H
+      format-resources:
+        - cogsci.sty
+    typst:
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ
+        - page.typ
+        - biblio.typ
+      font-paths: fonts

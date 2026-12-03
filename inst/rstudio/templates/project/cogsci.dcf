@@ -1,0 +1,19 @@
+Binding: create_paper_project
+Title: CogSci Paper (Quarto)
+Subtitle: A submission to the Annual Meeting of the Cognitive Science Society
+Caption: CogSci Paper (Quarto)
+OpenFiles: *.qmd
+
+Parameter: type
+Widget: SelectInput
+Label: Submission type
+Fields: Six-page paper, Two-page summary
+Default: Six-page paper
+Position: left
+
+Parameter: format
+Widget: SelectInput
+Label: Typeset with
+Fields: LaTeX, Typst
+Default: LaTeX
+Position: right

@@ -1,19 +1,37 @@
-Package: cogsci2016
-Title: Create CogSci Proceedings Submission with RMarkdown
-Version: 1.0.0.1
-Authors@R: person("Kyle", "MacDonald", email = "kylem412@gmail.com", role = c("aut", "cre"))
-Description: Cogsci2016 provides an R Markdown LaTeX format and template for
-    authoring a CogSci conference submission.
-Depends:
-    R (>= 3.2.0)
+Package: cogsciquarto
+Title: Quarto Formats for Cognitive Science Society Conference Papers
+Version: 1.0.0
+Authors@R: c(
+    person("Michael C.", "Frank", email = "mcfrank@stanford.edu",
+           role = c("aut", "cre")),
+    person("Kyle", "MacDonald", role = "aut",
+           comment = "Author of cogsci2016, the R Markdown package this one replaces"),
+    person("Daniel", "Yurovsky", role = "ctb")
+  )
+Description: Write a submission to the Annual Meeting of the Cognitive Science
+    Society in 'Quarto'. Provides the 'cogsci-pdf' ('LaTeX') and 'cogsci-typst'
+    ('Typst') formats, which are built on the official conference style files
+    and reproduce the official templates exactly, along with functions to
+    start a paper, render its anonymized and camera-ready versions, and check
+    the result against the submission rules.
 License: MIT + file LICENSE
-URL: http://github.com/kemacdonald/cogsci2016
-BugReports: http://github.com/kemacdonald/cogsci2016/issues
-LazyData: true
+URL: https://github.com/langcog/cogsci2027
+BugReports: https://github.com/langcog/cogsci2027/issues
+Depends:
+    R (>= 4.1.0)
 Imports:
-    tools,
-    utils,
-    yaml (>= 2.1.19),
-    rmarkdown (>= 0.3.10),
-    knitr (>= 1.10.5)
-RoxygenNote: 7.1.0
+    utils
+Suggests:
+    ggplot2,
+    knitr,
+    pdftools,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    withr
+SystemRequirements: Quarto command line tool (>= 1.9;
+    <https://quarto.org>); a LaTeX distribution with biber for the
+    'cogsci-pdf' format.
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

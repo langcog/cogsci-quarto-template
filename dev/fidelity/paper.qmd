@@ -1,0 +1,139 @@
+---
+# The official sample paper, reproduced through the Quarto formats so that the
+# output can be compared with the official PDFs (see compare.py).
+title: "How to Make a Proceedings Paper Submission"
+author:
+  - name: Author N. One
+    email: a1@uni.edu
+    corresponding: true
+    affiliations:
+      - ref: hyp
+  - name: Author Number Two
+    affiliations:
+      - ref: ex
+affiliations:
+  - id: hyp
+    department: Department of Hypothetical Sciences
+    name: University of Illustrations
+  - id: ex
+    department: Department of Example Studies
+    name: University of Demonstrations
+abstract: |
+  Include no author information in the initial submission, to facilitate blind review. AI tools cannot be listed as authors, and authors retain full responsibility for the accuracy, integrity, and originality of all content in their manuscripts. This includes verifying factual claims, ensuring proper attribution of ideas, and confirming that the work meets standards for academic integrity and does not contain plagiarized content. See the Declaration of Generative AI Use section of the template for how to declare AI use. The abstract should be one paragraph, no more than 150&nbsp;words, indented 1/8&nbsp;inch on both sides, in 9&nbsp;point font with single spacing. The heading "**Abstract**" should be 10&nbsp;point, bold, centered, with one line of space below it. This one-paragraph abstract section is required only for standard proceedings papers. Following the abstract should be a blank line, followed by the header "**Keywords:**" and a list of descriptive keywords separated by semicolons, all in 9&nbsp;point font, as shown below.
+keywords:
+  - add your choice of indexing terms or keywords
+  - kindly use a semicolon
+  - between each term
+nocite: |
+  @August2007, @DaphneEcho2022, @FitzgeraldGalli1985, @Hakuole2001, @Issa1963, @Lobsang2023, @MitanniNovember1972
+anonymize: false
+format:
+  cogsci-pdf:
+    keep-tex: true
+    bibliography: references.bib
+  cogsci-typst:
+    keep-typ: true
+    bibliography: references-typst.bib
+---
+
+# General Formatting Instructions
+
+The paper can be no longer than six pages plus an unlimited number of pages for the declaration of generative AI use and references in the **initial submission**. In the **final submission**, the text of the paper, including an author line, must fit on six pages. An unlimited number of pages can be used for the declaration of generative AI use, acknowledgments, and references.
+
+The **title** should be in 14&nbsp;point bold font, centered. The title should be formatted with initial caps (the first letter of content words capitalized and the rest lower case). In the **initial submission**, leave one space below the title and on the next line include the phrase "Anonymous CogSci submission", centered, in 11&nbsp;point bold font. In the **final submission**, leave one space below the title, then list author names (on one line, though if there are many authors this will continue on subsequent lines) in 11&nbsp;point bold font, and centered, with superscript numerals that will correspond to author affiliation. The **corresponding author's** email address and no other email addresses should be placed in parentheses next to their name in the author list. Starting on the next line, list authors' affiliations using the corresponding superscript numeral and including only the department/unit and organization in ordinary 10&nbsp;point type, one affiliation per line.
+
+The text of the paper should be formatted in two columns with an overall width of 7&nbsp;inches (17.8&nbsp;cm) and length of 9.25&nbsp;inches (23.5&nbsp;cm), with 0.25&nbsp;inches between the columns. Leave two line spaces between the last author affiliation and the text of the paper; the text of the paper (starting with the abstract) should begin no less than 2.75&nbsp;inches below the top of the page. The left margin should be 0.75&nbsp;inches and the top margin should be 1&nbsp;inch. **The right and bottom margins will depend on whether you use U.S. letter or A4 paper, so you must be sure to measure the width of the printed text**. Use 10&nbsp;point Times Roman with 12&nbsp;point vertical spacing, unless otherwise specified.
+
+Indent the first line of each paragraph by 1/8&nbsp;inch (except for the first paragraph of a new section). Do not add extra vertical space between paragraphs.
+
+# First Level Headings
+
+First level headings should be in 12&nbsp;point, initial caps, bold and centered. Leave one line space above the heading and 1/4&nbsp;line space below the heading.
+
+## Second Level Headings
+
+Second level headings should be 11&nbsp;point, initial caps, bold, and flush left. Leave one line space above the heading and 1/4&nbsp;line space below the heading.
+
+### Third Level Headings
+
+Third level headings should be 10&nbsp;point, initial caps, bold, and flush left. Leave one line space above the heading, but no space after the heading.
+
+# Formalities, Footnotes, and Floats
+
+Use standard APA citation format. Citations within the text should include the author's last name and year. If the authors' names are included in the sentence, place only the year in parentheses, as in @DaphneEcho2022, but otherwise place the entire reference in parentheses with the authors and year separated by a comma [@DaphneEcho2022]. Use the "et&nbsp;al." construction for works with three or more authors. List multiple references alphabetically and separate them by semicolons [@August2007; @DaphneEcho2022].
+
+## Footnotes
+
+Indicate footnotes with a number^[Sample of the first footnote.] in the text. Place the footnotes in 9&nbsp;point font at the bottom of the column on which they appear. Precede the footnote block with a horizontal rule.^[Sample of the second footnote.]
+
+## Tables
+
+Number tables consecutively. Place the table number and title (in 10&nbsp;point) above the table with one line space above the caption and one line space below it, as in @tbl-sample. You may float tables to the top or bottom of a column, and you may set wide tables across both columns.
+
+::: {#tbl-sample}
+
+```{=latex}
+\begin{tabular}{ll}
+  \hline
+  Error type        & Example      \\
+  \hline
+  Take smaller      & 63 - 44 = 21 \\
+  Always borrow~~~~ & 96 - 42 = 34 \\
+  0 - N = N         & 70 - 47 = 37 \\
+  0 - N = 0         & 70 - 47 = 30 \\
+  \hline
+\end{tabular}
+```
+
+```{=typst}
+#table(
+  align: left,
+  columns: 2,
+  table.hline(),
+  [Error type], [Example],
+  table.hline(),
+  [Take smaller], [63 - 44 = 21],
+  [Always borrow], [96 - 42 = 34],
+  [0 - N = N], [70 - 47 = 37],
+  [0 - N = 0], [70 - 47 = 30],
+  table.hline(),
+)
+```
+
+Sample table title.
+
+:::
+
+## Figures
+
+All artwork must be very dark for purposes of reproduction and should not be hand drawn. Number figures sequentially, placing the figure number and caption, in 10&nbsp;point, after the figure with one line space above the caption and one line space below it, as in @fig-sample. If necessary, leave extra white space at the bottom of the page to avoid splitting the figure and figure caption. You may float figures to the top or bottom of a column, and you may set wide figures across both columns.
+
+::: {#fig-sample}
+
+```{=latex}
+\fbox{CoGNiTiVe ScIeNcE}
+```
+
+```{=typst}
+#rect(stroke: 0.5pt, inset: 3pt)[CoGNiTiVe ScIeNcE]
+```
+
+This is a figure.
+
+:::
+
+# Declaration of Generative AI Use
+
+Authors may use AI tools when developing their projects and preparing their manuscripts, but such use must be described transparently and in detail, including the tool name, version number (if applicable), and purpose. Please include descriptions of AI use both in the initial and final submissions.
+
+# Acknowledgments
+
+In the **initial submission**, please **do not include acknowledgments**, to preserve anonymity. In the **final submission**, place acknowledgments (including funding information) in a section **at the end of the paper**.
+
+# References Instructions
+
+Follow the APA Publication Manual for citation format, both within the text and in the reference list, with the following exception: use the same format for unpublished references as for published ones. Alphabetize references by the surnames of the authors, with single author entries preceding multiple author entries. Order references by the same authors by the year of publication, with the earliest first. Include DOIs if available.
+
+Use a first level section heading, "**References**", as shown below. Use a hanging indent style, with the first line of the reference flush against the left margin and subsequent lines indented by 1/8&nbsp;inch. Below are example references for a conference paper, journal article, technical report, dissertation, book chapter, edited volume, and book, respectively.
+
+

@@ -1,24 +1,43 @@
-# cogsci2016 1.0 - Development
+# cogsciquarto 1.0.0
 
-###  Major changes
+A new package for writing CogSci papers in Quarto, replacing the `cogsci2016`
+R Markdown package. It follows the 2027 submission rules and the official
+2027 templates (`cogsci.sty` 2.2027.0 and the `cogsci-conference` 0.1.3 Typst
+package).
 
-- Updated package to create anonymized submission, which is a new requirement for CogSci 2019. See this [link](https://github.com/rlevy/cogsci-template) for more information about the updated latex template used in this version of the package.
-    - `final-submission: \cogscifinalcopy` line added to yaml. If this line is commented
-    out using the `#` character, then the submission will be anonymized. 
+* Two Quarto formats, `cogsci-pdf` (LaTeX) and `cogsci-typst` (Typst), for
+  six-page papers and two-page summaries. Both reproduce the official sample
+  PDFs exactly; `dev/fidelity/check.sh` tests this.
+* Papers are anonymized by default: `anonymize: true` replaces the author
+  line, keeps author names out of the PDF metadata, and leaves out the
+  Acknowledgments section. `anonymize: false` gives the camera-ready version.
+* `two-page-summary: true` gives the two-page summary format used for
+  symposia, workshops and tutorials.
+* Figures and tables follow the official template. `column: page` sets one
+  across both columns, and `fig-pos` and `tbl-pos` float one to the top or
+  bottom of a column.
+* `create_paper()` starts a paper, also available as an RStudio project
+  template. `use_cogsci_extension()` adds or updates the extension in an
+  existing directory.
+* `render_paper()` renders the anonymized or the camera-ready version without
+  editing the paper.
+* `check_submission()` checks a rendered PDF against the page limit,
+  anonymization, abstract length, the declaration of generative AI use, paper
+  size and font embedding.
+* The extension can be used without R: `quarto use template langcog/cogsci2027`.
 
-### Minor changes
+The R Markdown format `cogsci2016::cogsci_paper` has been removed. The README
+describes how to move a paper over. The last version of `cogsci2016` remains
+available at commit `1646e8d`.
 
-- Cleaned up some minor issues with importing packages, so `devtools::check()` no 
-longer throws warnings.
-- Added the following external dependencies: 
-    - yaml (>= 2.1.19),
-    - tools
-    - utils
-- Added the following template files:
-    - cogsci.sty
-    - apacite.sty
-    - apacite.bst 
-        
+# cogsci2016 1.0
+
+* Anonymized submissions, a requirement from CogSci 2019, using an updated
+  `cogsci.sty`. Uncommenting `final-submission: \cogscifinalcopy` in the
+  header produced the de-anonymized version.
+* Added `yaml`, `tools` and `utils` as dependencies, and `cogsci.sty`,
+  `apacite.sty` and `apacite.bst` to the template files.
+
 # cogsci2016 0.9
 
-- Initial package release.
+* Initial package release.

@@ -1,0 +1,150 @@
+---
+title: "How to Make a CogSci Proceedings Paper with Quarto"
+author:
+  - name: Author N. One
+    email: a1@uni.edu
+    corresponding: true
+    affiliations:
+      - ref: hyp
+  - name: Author Number Two
+    affiliations:
+      - ref: ex
+affiliations:
+  - id: hyp
+    department: Department of Hypothetical Sciences
+    name: University of Illustrations
+  - id: ex
+    department: Department of Example Studies
+    name: University of Demonstrations
+abstract: |
+  The abstract should be one paragraph of no more than 150 words. Include no
+  author information in the initial submission, to facilitate blind review:
+  leave `anonymize: true` in the header above and the author block is replaced
+  by "Anonymous CogSci submission". AI tools cannot be listed as authors, and
+  authors retain full responsibility for the accuracy, integrity, and
+  originality of all content in their manuscripts. See the Declaration of
+  Generative AI Use section for how to declare AI use.
+keywords:
+  - add your choice of indexing terms or keywords
+  - they are joined with semicolons
+  - one per line
+bibliography: references.bib
+
+# true: anonymized initial submission. false: camera-ready version.
+anonymize: true
+
+# cogsci-pdf uses LaTeX; change this to cogsci-typst to use Typst instead.
+format: cogsci-pdf
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(ggplot2)
+theme_set(theme_classic(base_size = 9))
+```
+
+# Introduction
+
+This template produces a paper in the format of the Proceedings of the Annual
+Meeting of the Cognitive Science Society. The layout comes from the official
+style files, so there is nothing to adjust: write your paper in this file and
+render it. Changing margins, spacing or font size is grounds for desk
+rejection.
+
+In the **initial submission**, the paper can be no longer than six pages, plus
+an unlimited number of pages for the declaration of generative AI use and the
+references. In the **final submission**, the text of the paper, including the
+author line, must fit on six pages, with unlimited further pages for the
+declaration of generative AI use, acknowledgments, and references.
+
+Paragraphs are separated by a blank line. The first paragraph of a section is
+not indented and the rest are.
+
+# Headings
+
+First level headings are bold and centered. Use initial caps for all headings
+and for the title.
+
+## Second Level Headings
+
+Second level headings are bold and flush left.
+
+### Third Level Headings
+
+Third level headings are bold, flush left, and run into the paragraph that
+follows them.
+
+# Citations and Footnotes
+
+Citations follow APA style. If the authors' names are part of the sentence,
+cite with `@key`, as in @DaphneEcho2022. Otherwise put the citation in square
+brackets [@DaphneEcho2022], and separate several citations with semicolons
+[@August2007; @DaphneEcho2022; @MitanniNovember1972]. The reference list is
+built from `references.bib` and added at the end of the paper.
+
+Footnotes are written inline^[Like this one.] and appear at the bottom of the
+column.
+
+# Figures
+
+A code chunk that draws a plot becomes a figure. Give the chunk a label that
+starts with `fig-` and a caption with `fig-cap`, then refer to it by its
+label, as in @fig-example. A single column is 3.375 inches wide. All artwork must be
+very dark for purposes of reproduction.
+
+```{r}
+#| label: fig-example
+#| fig-cap: "Fuel economy by engine displacement."
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(size = 0.6) +
+  geom_smooth(method = "lm", formula = y ~ x, color = "black", linewidth = 0.5) +
+  labs(x = "Displacement (l)", y = "Highway miles per gallon")
+```
+
+Figures stay where they are written unless told otherwise. To send a figure to
+the top or bottom of a column, give the chunk the option `fig-pos: t` or
+`fig-pos: b`. To set a wide figure across both columns, give it the option
+`column: page`, as in @fig-wide. Wide figures always go to the top of a page.
+
+```{r}
+#| label: fig-wide
+#| fig-cap: "A wide figure, set across both columns."
+#| column: page
+#| fig-width: 7
+#| fig-height: 2
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(size = 0.6) +
+  facet_wrap(vars(class), nrow = 1) +
+  labs(x = "Displacement (l)", y = "Highway miles per gallon")
+```
+
+Image files are included with the usual Markdown image syntax, and take a
+label and a caption in the same way.
+
+# Tables
+
+Table captions go above the table. Give the chunk a label that starts with
+`tbl-` and a caption with `tbl-cap`, as in @tbl-example. Tables take the same
+placement options as figures, with `tbl-pos` in place of `fig-pos`.
+
+```{r}
+#| label: tbl-example
+#| tbl-cap: "Mean highway miles per gallon by drive train."
+drive <- aggregate(hwy ~ drv, data = mpg, FUN = mean)
+drive$drv <- c("Four-wheel", "Front-wheel", "Rear-wheel")
+knitr::kable(drive, col.names = c("Drive train", "Mean"), digits = 1)
+```
+
+# Declaration of Generative AI Use
+
+Authors may use AI tools when developing their projects and preparing their
+manuscripts, but such use must be described transparently and in detail,
+including the tool name, version number (if applicable), and purpose. Include
+this section in both the initial and the final submission.
+
+# Acknowledgments
+
+Place acknowledgments, including funding information, in this section. It is
+left out automatically while `anonymize` is `true`, to preserve anonymity, and
+appears once you set `anonymize: false` for the final submission.
