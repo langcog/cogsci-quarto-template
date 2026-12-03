@@ -19,8 +19,8 @@ button, or \verb{quarto render}), and check the result with
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/langcog/cogsci2027}
-  \item Report bugs at \url{https://github.com/langcog/cogsci2027/issues}
+  \item \url{https://github.com/langcog/cogsci-quarto-template}
+  \item Report bugs at \url{https://github.com/langcog/cogsci-quarto-template/issues}
 }
 
 }

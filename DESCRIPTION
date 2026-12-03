@@ -15,8 +15,8 @@ Description: Write a submission to the Annual Meeting of the Cognitive Science
     start a paper, render its anonymized and camera-ready versions, and check
     the result against the submission rules.
 License: MIT + file LICENSE
-URL: https://github.com/langcog/cogsci2027
-BugReports: https://github.com/langcog/cogsci2027/issues
+URL: https://github.com/langcog/cogsci-quarto-template
+BugReports: https://github.com/langcog/cogsci-quarto-template/issues
 Depends:
     R (>= 4.1.0)
 Imports:

@@ -24,7 +24,7 @@ package).
 * `check_submission()` checks a rendered PDF against the page limit,
   anonymization, abstract length, the declaration of generative AI use, paper
   size and font embedding.
-* The extension can be used without R: `quarto use template langcog/cogsci2027`.
+* The extension can be used without R: `quarto use template langcog/cogsci-quarto-template`.
 
 The R Markdown format `cogsci2016::cogsci_paper` has been removed. The README
 describes how to move a paper over. The last version of `cogsci2016` remains

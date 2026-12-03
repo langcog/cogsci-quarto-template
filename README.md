@@ -27,7 +27,7 @@ You need [Quarto](https://quarto.org/docs/get-started/) 1.9 or later.
 
 ```r
 # install.packages("remotes")
-remotes::install_github("langcog/cogsci2027")
+remotes::install_github("langcog/cogsci-quarto-template")
 
 cogsciquarto::create_paper("my-paper")
 ```
@@ -38,7 +38,7 @@ Paper (Quarto)*.
 **Without the R package.** Ask Quarto for the template:
 
 ```bash
-quarto use template langcog/cogsci2027
+quarto use template langcog/cogsci-quarto-template
 ```
 
 Either way you get a directory with a starter paper (`my-paper.qmd`), an
@@ -226,7 +226,7 @@ To update the extension in an existing paper, update the R package and run
 `cogsciquarto::use_cogsci_extension()` in the paper's directory, or run:
 
 ```bash
-quarto update extension langcog/cogsci2027
+quarto update extension langcog/cogsci-quarto-template
 ```
 
 ## Coming from cogsci2016
@@ -246,7 +246,7 @@ over, rename it from `.Rmd` to `.qmd`, run
 | `fig.pos = "tb"` | `fig-pos: t` |
 
 The last version of the old package can still be installed with
-`remotes::install_github("langcog/cogsci2027@1646e8d")`.
+`remotes::install_github("langcog/cogsci-quarto-template@1646e8d")`.
 
 ## How this relates to the official templates
 
