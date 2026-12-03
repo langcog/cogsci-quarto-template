@@ -349,9 +349,10 @@ local function latex_float(float)
     env = env .. "*"
   end
   local pos = attribute(float, prefix .. "-pos") or "H"
-  -- Two-column floats cannot be pinned in place with [H].
-  if wide and pos:match("H") then
-    pos = "t"
+  -- LaTeX sets two-column floats at the top of a page or on a page of their
+  -- own, and nowhere else.
+  if wide then
+    pos = (pos:match("p") and not pos:match("t")) and "p" or "t"
   end
 
   -- Subfigures and layout panels: let Quarto arrange them.
@@ -449,9 +450,14 @@ local function typst_float(float, node)
   if prefix ~= "fig" and prefix ~= "tbl" then
     return nil
   end
-  local wide = is_wide(float, prefix)
   local content = quarto.utils.as_blocks(float.content)
-  if float.parent_id ~= nil or has_subfloats(float, content) then
+  if float.parent_id ~= nil then
+    -- A subfigure: its parent is the float that gets placed.
+    float.content = keep_natural_size(content)
+    return node
+  end
+  local wide = is_wide(float, prefix)
+  if has_subfloats(float, content) then
     float.content = keep_natural_size(content)
   else
     local available = wide and PAGE_WIDTH or COLUMN_WIDTH

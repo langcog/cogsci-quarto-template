@@ -183,7 +183,14 @@ ggplot(d, aes(condition, accuracy)) + geom_boxplot()
 | `fig-width`, `fig-height` | Size in inches. A column is 3.375 inches wide and the default is 3.3 by 2.5. Draw figures at the size they are printed, so that text in them stays legible |
 | `column: page` | Sets the figure or table across both columns, at the top of a page. A page is 7 inches wide |
 | `fig-pos`, `tbl-pos` | `t` or `b` floats it to the top or bottom of a column. By default it stays where you wrote it |
+| `column: page` with `fig-pos: b` | In `cogsci-typst`, sets it across the bottom of the page instead. LaTeX has no such placement, so `cogsci-pdf` keeps it at the top |
 | `fig-subcap`, `layout-ncol` | [Subfigures](https://quarto.org/docs/authoring/figures.html#subfigures) |
+
+The two formats place two-column figures a little differently. LaTeX never
+puts one on the page where it is written, so it lands at the top of the next
+page. Typst puts it at the top of the page where it is written, which on the
+first page means between the title and the abstract: write it later in the
+paper, or give it `fig-pos: b`.
 
 Tables written in Markdown or produced by `knitr::kable()` work in both
 formats. Packages that write their own LaTeX or HTML (`kableExtra`, `gt`
